@@ -11,7 +11,7 @@ for s in range(32):
    c,d=r+2*a,f+2*b
    if 0<=c<8 and 0<=d<8 and (c+d)%2==0:J[s].append((t,c*4+(d-(c&1))//2))
 A=[4,3,6,10,15,21,29,0]
-T={};C=[0];L=20000;D=11
+T={};C=[0];L=15000;D=11
 def n(s):
  r,k=s//4,s%4;return F[2*k+(r&1)]+str(r+1)
 def p(z):
@@ -30,7 +30,7 @@ def e(B,W,K):
    b=x&-x;i=b.bit_length()-1;s+=g*(100+A[i//4 if g>0 else 7-i//4]);x^=b
   x=P&K
   while x:
-   b=x&-x;i=b.bit_length()-1;r,k=i//4,i%4;s+=g*(300+2*(3-max(abs(r-3),abs(2*k+(r&1)-3))));x^=b
+   b=x&-x;i=b.bit_length()-1;r,k=i//4,i%4;s+=g*(150+2*(3-max(abs(r-3),abs(2*k+(r&1)-3))));x^=b
  return s
 def g(B,W,K,t):
  o=B if t==0 else W;O=B|W;f=1 if t==0 else -1;l=7 if t==0 else 0;C=[];S=[]
@@ -90,7 +90,7 @@ def q(B,W,K,t,a,b,d):
  if C[0]>L:raise StopIteration
  c,s=g(B,W,K,t)
  if not c and not s:return -99999
- v=e(B,W,K)*(1 if t==0 else -1)
+ v=e(B,W,K)*(1 if t==0 else -1)+3*(len(c)+len(s))
  if v>=b:return b
  if v>a:a=v
  if d<=0 or not c:return a
